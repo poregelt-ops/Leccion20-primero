@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lección 20 - Democracia y Participación Ciudadana</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root{
+    --orange:#db6015; --yellow:#f7be00; --blue:#244b5a; --brick:#993921;
+    --light:#f0f8ff; --white:#ffffff; --green:#28a745; --red:#dc3545;
+  }
+  body{
+    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+    background:var(--light); overflow:hidden; width:100%; height:100vh; color:var(--blue);
+  }
+  .presentation{width:100%;height:100vh;position:relative;overflow:hidden;}
+  .slide{display:none;width:100%;height:100vh;position:absolute;inset:0;animation:fadeIn .35s ease;}
+  .slide.active{display:flex;flex-direction:column;}
+  @keyframes fadeIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:translateX(0)}}
+  .nav-arrow{position:fixed;top:50%;transform:translateY(-50%);width:58px;height:58px;background:var(--orange);border:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:1000;box-shadow:0 4px 16px rgba(219,96,21,.38);transition:.25s;}
+  .nav-arrow:hover{background:var(--brick);transform:translateY(-50%) scale(1.08)}
+  .nav-arrow svg{width:28px;height:28px;fill:white}.nav-left{left:12px}.nav-right{right:12px}.nav-arrow.hidden{opacity:.18;pointer-events:none}
+  .progress-bar{position:fixed;top:0;left:0;height:5px;background:linear-gradient(90deg,var(--orange),var(--yellow));transition:width .35s ease;z-index:999}
+  .slide-counter{position:fixed;bottom:12px;right:78px;font-size:12px;font-weight:700;background:rgba(255,255,255,.86);padding:4px 12px;border-radius:20px;z-index:999;color:var(--blue)}
+  .slide-header{padding:18px 86px 8px;text-align:center}.slide-tag{display:inline-block;background:var(--orange);color:white;font-size:11px;font-weight:800;padding:4px 15px;border-radius:20px;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}.slide-title{font-size:24px;font-weight:800;line-height:1.15;color:var(--blue)}
+  .content-slide{background:var(--light);height:100vh;overflow-y:auto;padding-bottom:26px}.content-body{padding:10px 86px 26px;flex:1;overflow-y:auto}.portada-bg{background:linear-gradient(135deg,var(--blue) 0%,#1a3545 54%,var(--brick) 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 90px;height:100vh;color:white}.badge{background:rgba(247,190,0,.18);border:2px solid var(--yellow);border-radius:30px;padding:6px 22px;color:var(--yellow);font-size:12px;font-weight:800;letter-spacing:2px;margin-bottom:16px}.portada-title{font-size:34px;font-weight:900;line-height:1.12;margin-bottom:10px}.portada-subtitle{font-size:17px;color:var(--yellow);font-weight:700;margin-bottom:14px}.cover-illustration{display:grid;grid-template-columns:repeat(4,92px);gap:14px;margin:18px 0}.cover-card{background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:14px 10px}.cover-card .emoji{font-size:34px;display:block}.cover-card .label{font-size:11px;font-weight:700;color:rgba(255,255,255,.86);margin-top:5px}.portada-msg{max-width:610px;background:rgba(247,190,0,.14);border-left:5px solid var(--yellow);border-radius:14px;padding:13px 20px;font-size:15px;line-height:1.45;font-style:italic}.info-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px}.info-pill{background:rgba(255,255,255,.12);padding:7px 16px;border-radius:16px;font-size:12px;font-weight:700}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:white;border-radius:17px;padding:17px 19px;box-shadow:0 2px 12px rgba(36,75,90,.09);border-left:5px solid var(--orange)}.card.yellow{border-left-color:var(--yellow)}.card.blue{border-left-color:var(--blue)}.card.brick{border-left-color:var(--brick)}.card.center{text-align:center}.icon{font-size:34px;margin-bottom:8px}.card-title{font-size:17px;font-weight:800;color:var(--blue);margin-bottom:7px}.card-text{font-size:14px;color:#445;line-height:1.5}.mini{font-size:12px;color:#667;margin-top:6px}.highlight{background:linear-gradient(135deg,var(--orange),var(--brick));color:white}.highlight .card-title,.highlight .card-text{color:white}.yellow-block{background:linear-gradient(135deg,var(--yellow),#e7a900)}.yellow-block .card-title{color:var(--blue)}.quote{background:white;border-radius:18px;padding:18px 22px;box-shadow:0 2px 12px rgba(36,75,90,.08);font-size:16px;line-height:1.55;border-left:5px solid var(--yellow);margin-bottom:14px}.big-visual{background:linear-gradient(135deg,var(--blue),#1a3545);border-radius:22px;color:white;padding:24px;text-align:center;margin-bottom:14px}.visual-emoji{font-size:76px;margin-bottom:8px}.visual-title{font-size:22px;font-weight:900;color:var(--yellow);margin-bottom:8px}.visual-text{font-size:14px;max-width:720px;margin:auto;line-height:1.55}.click-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.click-item{background:white;border:2px solid transparent;border-radius:17px;text-align:center;padding:18px 12px;cursor:pointer;transition:.25s;box-shadow:0 2px 12px rgba(36,75,90,.08)}.click-item:hover{border-color:var(--orange);transform:translateY(-3px)}.click-item .ci-icon{font-size:40px}.click-item .ci-title{font-size:14px;font-weight:800;margin:6px 0}.click-item .ci-cta{font-size:11px;color:var(--orange);font-weight:800}.popup-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.48);z-index:1999}.popup-overlay.show{display:block}.popup{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:white;border-radius:22px;padding:26px;max-width:410px;width:90%;z-index:2000;box-shadow:0 20px 60px rgba(0,0,0,.3);text-align:center}.popup.show{display:block;animation:pop .25s ease}@keyframes pop{from{transform:translate(-50%,-50%) scale(.88);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}.popup-close{position:absolute;top:12px;right:16px;border:none;background:none;font-size:26px;cursor:pointer;color:#777}.popup-icon{font-size:54px}.popup-title{font-size:20px;font-weight:900;margin:8px 0;color:var(--blue)}.popup-text{font-size:14px;line-height:1.55;color:#444}.popup-highlight{background:var(--light);border-radius:12px;color:var(--orange);font-weight:800;margin-top:12px;padding:10px}
+  .question-block{background:white;border-radius:18px;padding:18px;box-shadow:0 2px 12px rgba(36,75,90,.08);margin-bottom:14px}.question-text{font-size:15px;font-weight:900;color:var(--blue);margin-bottom:12px;line-height:1.4}.options-grid{display:flex;flex-direction:column;gap:9px}.option-btn,.classify-btn,.repaso-opt,.reflection-opt,.meta-opt-btn{background:var(--light);border:2px solid #dfeaf2;border-radius:13px;padding:11px 15px;text-align:left;cursor:pointer;color:var(--blue);font-size:13px;font-family:inherit;transition:.22s;font-weight:650}.option-btn:hover:not(:disabled),.classify-btn:hover:not(:disabled),.repaso-opt:hover:not(:disabled),.reflection-opt:hover:not(:disabled){border-color:var(--orange);background:#fff7f1}.option-btn.correct,.repaso-opt.correct,.classify-btn.selected-correct{background:#e8f8e8;border-color:var(--green);color:#155724}.option-btn.incorrect,.repaso-opt.incorrect,.classify-btn.selected-wrong{background:#fde8e8;border-color:var(--red);color:#721c24}.feedback{display:none;border-radius:12px;padding:12px 15px;margin-top:11px;font-size:13px;line-height:1.45}.feedback.show{display:block}.feedback.success{background:#e8f8e8;color:#155724;border-left:4px solid var(--green)}.feedback.error{background:#fde8e8;color:#721c24;border-left:4px solid var(--red)}.retry-btn{background:var(--orange);color:white;border:none;border-radius:20px;padding:7px 18px;margin-top:8px;cursor:pointer;font-weight:800;font-family:inherit}.retry-btn:hover{background:var(--brick)}.classify-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}.game-feedback{display:none;text-align:center;border-radius:13px;padding:12px;margin-top:12px;font-size:13px}.game-feedback.show{display:block}.game-feedback.success{background:#e8f8e8;color:#155724;border:2px solid var(--green)}.game-feedback.error{background:#fde8e8;color:#721c24;border:2px solid var(--red)}.repaso-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}.repaso-opt{text-align:center;padding:9px}.reflection-opt.best{background:#e8f8e8;border-color:var(--green);color:#155724}.reflection-opt.ok{background:#fff8e8;border-color:var(--yellow);color:#725600}.reflection-opt.not-best{background:#fde8e8;border-color:var(--red);color:#721c24}.meta-stars{display:flex;gap:9px;flex-wrap:wrap}.star-btn{font-size:28px;background:none;border:none;cursor:pointer;filter:grayscale(1);transition:.2s}.star-btn:hover,.star-btn.active{filter:grayscale(0);transform:scale(1.18)}.achievement{background:white;border-radius:24px;padding:28px;text-align:center;box-shadow:0 5px 20px rgba(36,75,90,.12);max-width:720px;margin:12px auto}.seal{font-size:86px}.small-note{font-size:12px;color:#678;margin-top:10px}.canvas-note{font-size:11px;color:#6b7b86;text-align:center;margin-top:8px}
+  @media(max-width:760px){.slide-header{padding:16px 70px 6px}.content-body{padding:8px 70px 22px}.portada-bg{padding:24px 70px}.portada-title{font-size:26px}.cover-illustration{grid-template-columns:repeat(2,92px)}.grid-2,.grid-3,.click-grid{grid-template-columns:1fr}.slide-title{font-size:20px}.nav-arrow{width:50px;height:50px}.repaso-options,.classify-options{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="presentation" id="presentation">
+  <div class="progress-bar" id="progressBar"></div>
+  <button class="nav-arrow nav-left" id="prevBtn" aria-label="Diapositiva anterior"><svg viewBox="0 0 24 24"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg></button>
+  <button class="nav-arrow nav-right" id="nextBtn" aria-label="Diapositiva siguiente"><svg viewBox="0 0 24 24"><path d="m8.59 16.59 1.41 1.41 6-6-6-6-1.41 1.41L13.17 12z"/></svg></button>
+  <div class="slide-counter" id="counter"></div>
+
+  <section class="slide active">
+    <div class="portada-bg">
+      <div class="badge">COLEGIO ESCOLARIS · ONLINE</div>
+      <h1 class="portada-title">Democracia y participación ciudadana</h1>
+      <div class="portada-subtitle">Lección 20 · Ciencias Sociales · Primero Básico</div>
+      <div class="cover-illustration" aria-hidden="true">
+        <div class="cover-card"><span class="emoji">🗳️</span><div class="label">Voto</div></div>
+        <div class="cover-card"><span class="emoji">🤝</span><div class="label">Acuerdos</div></div>
+        <div class="cover-card"><span class="emoji">💬</span><div class="label">Opinión</div></div>
+        <div class="cover-card"><span class="emoji">🏛️</span><div class="label">Democracia</div></div>
+      </div>
+      <div class="portada-msg">Participar no es solo votar: también es informarse, opinar con respeto y ayudar a construir una comunidad mejor.</div>
+      <div class="info-row"><div class="info-pill">Libro digital interactivo</div><div class="info-pill">Aprendizaje activo</div><div class="info-pill">Canvas + iframe</div></div>
+      <div class="canvas-note">Usa las flechas laterales para pasar las páginas.</div>
+    </div>
+  </section>
+
+  <section class="slide content-slide"><div class="slide-header"><div class="slide-tag">Objetivos</div><h2 class="slide-title">¿Qué aprenderás hoy?</h2></div><div class="content-body grid-3">
+    <div class="card"><div class="icon">🧠</div><div class="card-title">Comprender</div><div class="card-text">Explicar qué es la democracia usando palabras claras y ejemplos cercanos.</div></div>
+    <div class="card yellow"><div class="icon">🙋</div><div class="card-title">Participar</div><div class="card-text">Reconocer formas de participación ciudadana en la escuela, familia y comunidad.</div></div>
+    <div class="card blue"><div class="icon">🗳️</div><div class="card-title">Valorar el voto</div><div class="card-text">Identificar el voto como un mecanismo democrático para elegir y tomar decisiones.</div></div>
+  </div></section>
+
+  <section class="slide content-slide"><div class="slide-header"><div class="slide-tag">Antes de iniciar</div><h2 class="slide-title">Activa tus conocimientos previos</h2></div><div class="content-body">
+    <div class="quote">Piensa en situaciones donde un grupo debe elegir: ¿cómo deciden de forma justa?</div>
+    <div class="grid-3">
+      <div class="card center"><div class="icon">👥</div><div class="card-title">En tu clase</div><div class="card-text">¿Cómo podrían escoger una actividad para todos?</div></div>
+      <div class="card center yellow"><div class="icon">🏘️</div><div class="card-title">En tu comunidad</div><div class="card-text">¿Qué problema podría resolverse escuchando opiniones?</div></div>
+      <div class="card center blue"><div class="icon">🗣️</div><div class="card-title">En línea</div><div class="card-text">¿Cómo expresamos ideas con respeto en un colegio online?</div></div>
+    </div>
+  </div></section>
+
+  <section class="slide content-slide"><div class="slide-header"><div class="slide-tag">Palabras clave</div><h2 class="slide-title">Conceptos importantes</h2></div><div class="content-body grid-3">
+    <div class="card"><div class="icon">🏛️</div><div class="card-title">Democracia</div><div class="card-text">Forma de organización donde las personas participan, eligen autoridades y se respetan derechos.</div></div>
+    <div class="card yellow"><div class="icon">🙋‍♀️</div><div class="card-title">Participación ciudadana</div><div class="card-text">Acciones mediante las cuales las personas opinan, proponen, votan o colaboran para mejorar su comunidad.</div></div>
+    <div class="card blue"><div class="icon">🗳️</div><div class="card-title">Voto</div><div class="card-text">Mecanismo para elegir entre opciones o representantes de manera ordenada y justa.</div></div>
+  </div></section>
+
+  <section class="slide content-slide"><div class="slide-header"><div class="slide-tag">Contenido</div><h2 class="slide-title">¿Qué es la democracia?</h2></div><div class="content-body">
+    <div class="big-visual"><div class="visual-emoji">🏛️</div><div class="visual-title">La democracia busca que la voz de las personas cuente</div><div class="visual-text">En una democracia, las decisiones públicas no dependen de una sola persona. Se promueven la participación, la libertad de expresión, la igualdad ante la ley y el respeto a los derechos.</div></div>
+    <div class="grid-2"><div class="card"><div class="card-title">No es solo votar</div><div class="card-text">También incluye escuchar, dialogar, respetar reglas, informarse y participar responsablemente.</div></div><div class="card yellow"><div class="card-title">Requiere respeto</div><div class="card-text">Las personas pueden pensar diferente, pero deben convivir sin violencia y buscar acuerdos.</div></div></div>
+  </div></section>
+
+  <section class="slide content-slide"><div class="slide-header"><div class="slide-tag">Contenido</div><h2 class="slide-title">Participación ciudadana</h2></div><div class="content-body grid-2">
+    <div class="card highlight"><div class="icon">🙋</div><div class="card-title">Participar es actuar</div><div class="card-text">La ciudadanía participa cuando propone soluciones, cumple normas, cuida espacios comunes y expresa opiniones con respeto.</div></div>
+    <div class="card"><div class="icon">💻</div><div class="card-title">En un colegio online</div><div class="card-text">Puedes participar levantando la mano virtual, respondiendo encuestas, opinando en foros y trabajando en equipo.</div></div>
+    <div class="card yellow"><div class="icon">🌱</div><div class="card-title">En la comunidad</div><div class="card-text">Organizar campañas, cuidar el ambiente, reportar problemas y apoyar proyectos son formas de participar.</div></div>
+    <div class="card blue"><div class="icon">📚</div><div class="card-title">Informarse primero</div><div class="card-text">Una buena participación necesita información confiable, pensamiento crítico y responsabilidad.</div></div>
+  </div></section>
+
+  <section class="slide content-slide"><div class="slide-header"><div class="slide-tag">Mecanismo</div><h2 class="slide-title">El voto: una forma de participar</h2></div><div class="content-body">
+    <div class="big-visual"><div class="visual-emoji">🗳️</div><div class="visual-title">El voto permite elegir</div><div class="visual-text">Votar significa expresar una preferencia entre varias opciones. En la vida democrática, sirve para elegir representantes, aprobar decisiones o seleccionar alternativas.</div></div>
+    <div class="grid-3"><div class="card"><div class="card-title">Libre</div><div class="card-text">Nadie debe obligar a una persona a votar por una opción.</div></div><div class="card yellow"><div class="card-title">Informado</div><div class="card-text">Antes de votar, conviene conocer propuestas y consecuencias.</div></div><div class="card blue"><div class="card-title">Responsable</div><div class="card-text">El voto debe buscar el bien común, no solo un beneficio personal.</div></div></div>
+  </div></section>
+
+  <section class="slide content-slide"><div class="slide-header"><div class="slide-tag">Exploración visual</div><h2 class="slide-title">Haz clic para explorar la participación</h2></div><div class="content-body">
+    <div class="click-grid">
+      <div class="click-item" onclick="openPopup('🗳️','Votar','El voto ayuda a elegir de forma ordenada. Para que sea democrático debe ser libre, informado y respetado.','Ejemplo: elegir representante de clase.')"><div class="ci-icon">🗳️</div><div class="ci-title">Voto</div><div class="ci-cta">Haz clic para explorar</div></div>
+      <div class="click-item" onclick="openPopup('💬','Opinar','Opinar permite compartir ideas. En democracia, las opiniones se expresan con respeto, aunque existan desacuerdos.','Ejemplo: participar en un foro de Canvas.')"><div class="ci-icon">💬</div><div class="ci-title">Opinión</div><div class="ci-cta">Haz clic para explorar</div></div>
+      <div class="click-item" onclick="openPopup('🤝','Colaborar','La participación también ocurre cuando trabajamos juntos para resolver problemas comunes.','Ejemplo: una campaña escolar contra el ciberacoso.')"><div class="ci-icon">🤝</div><div class="ci-title">Colaboración</div><div class="ci-cta">Haz clic para explorar</div></div>
+    </div>
+  </div></section>
+
+  <section class="slide content-slide"><div class="slide-header"><div class="slide-tag">Actividad</div><h2 class="slide-title">Comprueba lo aprendido</h2></div><div class="content-body">
+    <div class="question-block" data-question="q1"><div class="question-text">1. ¿Cuál opción describe mejor la democracia?</div><div class="options-grid">
+      <button class="option-btn" onclick="checkOption(this,false,'q1','La democracia no consiste en que una sola persona decida todo. Intenta nuevamente.')">Una persona decide por todos sin escuchar.</button>
+      <button class="option-btn" onclick="checkOption(this,true,'q1','¡Correcto! La democracia promueve participación, elección y respeto a los derechos.')">Las personas participan, eligen y respetan derechos.</button>
+      <button class="option-btn" onclick="checkOption(this,false,'q1','Las decisiones pueden ganar por mayoría, pero siempre deben respetar derechos. Intenta otra vez.')">La mayoría puede hacer cualquier cosa.</button>
+    </div><div class="feedback" id="fb-q1"></div></div>
+    <div class="question-block" data-question="q2"><div class="question-text">2. Antes de votar responsablemente, lo más importante es...</div><div class="options-grid">
+      <button class="option-btn" onclick="checkOption(this,true,'q2','¡Muy bien! Un voto informado ayuda a tomar mejores decisiones.')">Informarse sobre las opciones.</button>
+      <button class="option-btn" onclick="checkOption(this,false,'q2','Votar al azar no es responsable. Revisa las opciones e intenta nuevamente.')">Elegir al azar.</button>
+      <button class="option-btn" onclick="checkOption(this,false,'q2','La presión de otras personas no debe decidir tu voto. Intenta otra vez.')">Hacer lo que diga un amigo.</button>
+    </div><div class="feedback" id="fb-q2"></div></div>
+  </div></section>
+
+  <section class="slide content-slide"><div class="slide-header"><div class="slide-tag">Juego educativo</div><h2 class="slide-title">Clasifica la acción</h2></div><div class="content-body">
+    <div class="question-block"><div class="question-text" id="classifySituation">Situación: Un estudiante escucha las propuestas de dos candidatos antes de votar.</div><div class="classify-options">
+      <button class="classify-btn" onclick="classify(this,true)">Participación responsable</button>
+      <button class="classify-btn" onclick="classify(this,false)">Participación poco responsable</button>
+    </div><div class="game-feedback" id="classifyFeedback"></div><button class="retry-btn" onclick="nextClassify()">Nuevo intento</button></div>
+    <div class="small-note">El juego permite reintentos. Lee la retroalimentación y vuelve a probar.</div>
+  </div></section>
+
+  <section class="slide content-slide"><div class="slide-header"><div class="slide-tag">Aplicación práctica</div><h2 class="slide-title">Situación cotidiana</h2></div><div class="content-body">
+    <div class="quote">En tu aula virtual deben elegir una campaña escolar: cuidar el ambiente, convivencia respetuosa o uso seguro de internet. Hay tres propuestas.</div>
+    <div class="question-block"><div class="question-text">¿Cuál sería la mejor forma de decidir democráticamente?</div><div class="options-grid">
+      <button class="reflection-opt" onclick="reflect(this,'best')">Leer las propuestas, hacer preguntas respetuosas y votar.</button>
+      <button class="reflection-opt" onclick="reflect(this,'ok')">Elegir rápido la propuesta que parece más divertida.</button>
+      <button class="reflection-opt" onclick="reflect(this,'not-best')">Dejar que una sola persona decida por todos.</button>
+    </div><div class="feedback" id="reflectionFeedback"></div></div>
+  </div></section>
+
+  <section class="slide content-slide"><div class="slide-header"><div class="slide-tag">Repaso final</div><h2 class="slide-title">Preguntas clave</h2></div><div class="content-body">
+    <div class="question-block"><div class="question-text">1. Participación ciudadana significa...</div><div class="repaso-options"><button class="repaso-opt" onclick="repaso(this,true,'r1')">Actuar y opinar para mejorar la comunidad</button><button class="repaso-opt" onclick="repaso(this,false,'r1')">Quedarse callado siempre</button></div><div class="feedback" id="fb-r1"></div></div>
+    <div class="question-block"><div class="question-text">2. El voto debe ser...</div><div class="repaso-options"><button class="repaso-opt" onclick="repaso(this,false,'r2')">Obligado por otros</button><button class="repaso-opt" onclick="repaso(this,true,'r2')">Libre e informado</button></div><div class="feedback" id="fb-r2"></div></div>
+    <div class="question-block"><div class="question-text">3. Una democracia necesita...</div><div class="repaso-options"><button class="repaso-opt" onclick="repaso(this,true,'r3')">Respeto, diálogo y derechos</button><button class="repaso-opt" onclick="repaso(this,false,'r3')">Violencia para imponer ideas</button></div><div class="feedback" id="fb-r3"></div></div>
+    <div class="question-block"><div class="question-text">4. En un colegio online se puede participar...</div><div class="repaso-options"><button class="repaso-opt" onclick="repaso(this,true,'r4')">En foros, encuestas y actividades colaborativas</button><button class="repaso-opt" onclick="repaso(this,false,'r4')">Solo si se está en un salón físico</button></div><div class="feedback" id="fb-r4"></div></div>
+  </div></section>
+
+  <section class="slide content-slide"><div class="slide-header"><div class="slide-tag">Metacognición</div><h2 class="slide-title">Piensa sobre tu aprendizaje</h2></div><div class="content-body grid-2">
+    <div class="card"><div class="icon">💡</div><div class="card-title">¿Qué aprendí hoy?</div><div class="card-text">Elige una palabra que resuma tu aprendizaje.</div><div class="meta-stars"><button class="meta-opt-btn" onclick="selectMeta(this)">Democracia</button><button class="meta-opt-btn" onclick="selectMeta(this)">Voto</button><button class="meta-opt-btn" onclick="selectMeta(this)">Respeto</button><button class="meta-opt-btn" onclick="selectMeta(this)">Participación</button></div></div>
+    <div class="card yellow"><div class="icon">⭐</div><div class="card-title">¿Cómo me sentí?</div><div class="card-text">Marca tu nivel de confianza.</div><div class="meta-stars"><button class="star-btn" onclick="star(this)">⭐</button><button class="star-btn" onclick="star(this)">⭐</button><button class="star-btn" onclick="star(this)">⭐</button><button class="star-btn" onclick="star(this)">⭐</button><button class="star-btn" onclick="star(this)">⭐</button></div></div>
+    <div class="card blue" style="grid-column:1/-1"><div class="icon">✍️</div><div class="card-title">Reflexión personal</div><div class="card-text">Completa mentalmente: “Lo más importante de participar democráticamente es...”</div></div>
+  </div></section>
+
+  <section class="slide content-slide"><div class="slide-header"><div class="slide-tag">Cierre</div><h2 class="slide-title">¡Lección completada!</h2></div><div class="content-body">
+    <div class="achievement"><div class="seal">🏅</div><h2 style="color:var(--blue);font-size:28px;margin-bottom:8px">Reconocimiento Escolaris</h2><p class="card-text" style="font-size:16px">Has explorado cómo la democracia se fortalece cuando las personas participan con respeto, información y responsabilidad.</p><div class="portada-msg" style="color:var(--blue);background:#fff8df;border-left-color:var(--yellow);margin:18px auto 0">Tu voz importa. Participar también es escuchar y construir acuerdos.</div></div>
+  </div></section>
+</div>
+<div class="popup-overlay" id="overlay" onclick="closePopup()"></div><div class="popup" id="popup"><button class="popup-close" onclick="closePopup()">×</button><div class="popup-icon" id="popupIcon"></div><div class="popup-title" id="popupTitle"></div><div class="popup-text" id="popupText"></div><div class="popup-highlight" id="popupHighlight"></div></div>
+<script>
+  const slides=[...document.querySelectorAll('.slide')];let current=0;
+  const prevBtn=document.getElementById('prevBtn'),nextBtn=document.getElementById('nextBtn'),bar=document.getElementById('progressBar'),counter=document.getElementById('counter');
+  function showSlide(i){slides[current].classList.remove('active');current=Math.max(0,Math.min(i,slides.length-1));slides[current].classList.add('active');prevBtn.classList.toggle('hidden',current===0);nextBtn.classList.toggle('hidden',current===slides.length-1);bar.style.width=((current+1)/slides.length*100)+'%';counter.textContent=(current+1)+' / '+slides.length;}
+  prevBtn.onclick=()=>showSlide(current-1);nextBtn.onclick=()=>showSlide(current+1);document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')showSlide(current+1);if(e.key==='ArrowLeft')showSlide(current-1)});showSlide(0);
+  function openPopup(icon,title,text,highlight){document.getElementById('popupIcon').textContent=icon;document.getElementById('popupTitle').textContent=title;document.getElementById('popupText').textContent=text;document.getElementById('popupHighlight').textContent=highlight;document.getElementById('overlay').classList.add('show');document.getElementById('popup').classList.add('show')}
+  function closePopup(){document.getElementById('overlay').classList.remove('show');document.getElementById('popup').classList.remove('show')}
+  function checkOption(btn,correct,id,msg){const block=btn.closest('.question-block');block.querySelectorAll('.option-btn').forEach(b=>{b.disabled=true;if(b!==btn)b.style.opacity=.65});btn.classList.add(correct?'correct':'incorrect');const fb=document.getElementById('fb-'+id);fb.className='feedback show '+(correct?'success':'error');fb.innerHTML=msg+(correct?'':'<br><button class="retry-btn" onclick="retryQuestion(\''+id+'\')">Intentar nuevamente</button>')}
+  function retryQuestion(id){const block=document.querySelector('[data-question="'+id+'"]');block.querySelectorAll('.option-btn').forEach(b=>{b.disabled=false;b.classList.remove('correct','incorrect');b.style.opacity=1});const fb=document.getElementById('fb-'+id);fb.className='feedback';fb.innerHTML=''}
+  const classifyItems=[['Un estudiante escucha las propuestas de dos candidatos antes de votar.',true],['Un grupo comparte información falsa para convencer a otros.',false],['Una estudiante expresa su opinión con respeto en un foro.',true],['Alguien se burla de quien piensa diferente.',false]];let classifyIndex=0;
+  function nextClassify(){classifyIndex=(classifyIndex+1)%classifyItems.length;document.getElementById('classifySituation').textContent='Situación: '+classifyItems[classifyIndex][0];document.querySelectorAll('.classify-btn').forEach(b=>{b.disabled=false;b.classList.remove('selected-correct','selected-wrong')});document.getElementById('classifyFeedback').className='game-feedback';document.getElementById('classifyFeedback').textContent=''}
+  function classify(btn,choice){const correct=choice===classifyItems[classifyIndex][1];document.querySelectorAll('.classify-btn').forEach(b=>b.disabled=true);btn.classList.add(correct?'selected-correct':'selected-wrong');const fb=document.getElementById('classifyFeedback');fb.className='game-feedback show '+(correct?'success':'error');fb.textContent=correct?'¡Excelente! Clasificaste correctamente la acción.':'Aún no. Piensa si la acción ayuda a una convivencia democrática y vuelve a intentarlo.'}
+  function reflect(btn,type){document.querySelectorAll('.reflection-opt').forEach(b=>{b.disabled=true;b.classList.remove('best','ok','not-best')});btn.classList.add(type);const fb=document.getElementById('reflectionFeedback');fb.className='feedback show '+(type==='best'?'success':'error');if(type==='best')fb.innerHTML='¡Muy bien! Informarse, dialogar y votar es una forma democrática de decidir.';if(type==='ok')fb.innerHTML='Es una idea posible, pero decidir rápido puede impedir analizar bien. Intenta elegir la opción más democrática.<br><button class="retry-btn" onclick="retryReflect()">Intentar nuevamente</button>';if(type==='not-best')fb.innerHTML='No es democrático que una sola persona decida por todos. Intenta nuevamente.<br><button class="retry-btn" onclick="retryReflect()">Intentar nuevamente</button>'}
+  function retryReflect(){document.querySelectorAll('.reflection-opt').forEach(b=>{b.disabled=false;b.classList.remove('best','ok','not-best')});document.getElementById('reflectionFeedback').className='feedback';document.getElementById('reflectionFeedback').innerHTML=''}
+  function repaso(btn,correct,id){const parent=btn.closest('.question-block');parent.querySelectorAll('.repaso-opt').forEach(b=>{b.disabled=true;if(b!==btn)b.style.opacity=.65});btn.classList.add(correct?'correct':'incorrect');const fb=document.getElementById('fb-'+id);fb.className='feedback show '+(correct?'success':'error');fb.innerHTML=correct?'¡Correcto!':'Revisa el concepto y prueba otra vez.<br><button class="retry-btn" onclick="retryRepaso(\''+id+'\')">Intentar nuevamente</button>'}
+  function retryRepaso(id){const parent=document.getElementById('fb-'+id).closest('.question-block');parent.querySelectorAll('.repaso-opt').forEach(b=>{b.disabled=false;b.classList.remove('correct','incorrect');b.style.opacity=1});const fb=document.getElementById('fb-'+id);fb.className='feedback';fb.innerHTML=''}
+  function selectMeta(btn){btn.classList.toggle('correct')}
+  function star(btn){btn.classList.toggle('active')}
+</script>
+</body>
+</html>
